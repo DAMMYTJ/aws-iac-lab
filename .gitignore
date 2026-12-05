@@ -9,3 +9,4 @@ crash.log
 .env
 localstack-data/
 .DS_Store
+*.zip

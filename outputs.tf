@@ -22,3 +22,15 @@ output "public_subnet_ids" {
 output "private_subnet_ids" {
   value = module.network.private_subnet_ids
 }
+
+output "queue_url" {
+  value = module.pipeline.queue_url
+}
+
+output "table_name" {
+  value = module.pipeline.table_name
+}
+
+output "function_name" {
+  value = module.pipeline.function_name
+}

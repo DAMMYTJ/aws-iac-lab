@@ -9,3 +9,7 @@ services:
       - "127.0.0.1:4566:4566"
     environment:
       - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:?start with ./scripts/up.sh so the token is loaded}
+    volumes:
+      # Lets LocalStack start the Lambda function in its own container.
+      # With Colima this path is inside the Colima VM, where the socket lives.
+      - "/var/run/docker.sock:/var/run/docker.sock"
