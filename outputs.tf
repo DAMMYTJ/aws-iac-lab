@@ -2,3 +2,15 @@ output "hello_bucket" {
   description = "Name of the first bucket."
   value       = aws_s3_bucket.hello.bucket
 }
+
+output "vpc_id" {
+  value = module.network.vpc_id
+}
+
+output "public_subnet_ids" {
+  value = module.network.public_subnet_ids
+}
+
+output "private_subnet_ids" {
+  value = module.network.private_subnet_ids
+}
