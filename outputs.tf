@@ -1,6 +1,14 @@
-output "hello_bucket" {
-  description = "Name of the first bucket."
-  value       = aws_s3_bucket.hello.bucket
+output "data_bucket" {
+  description = "Name of the encrypted data bucket."
+  value       = module.data_bucket.bucket_name
+}
+
+output "data_key_arn" {
+  value = module.data_bucket.kms_key_arn
+}
+
+output "data_reader_role_arn" {
+  value = module.data_bucket.reader_role_arn
 }
 
 output "vpc_id" {
