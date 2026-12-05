@@ -1,0 +1,11 @@
+# LocalStack: a local fake AWS. The token is read from your shell, never stored here.
+# Start it with ./scripts/up.sh, which loads the token for you.
+services:
+  localstack:
+    # LocalStack 2026.11.2, pinned by digest
+    image: localstack/localstack@sha256:6d30142d1c8ed9af2dd91f37f6fff21fda8bbd53919483026bb955c084509d20
+    container_name: localstack
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:?start with ./scripts/up.sh so the token is loaded}

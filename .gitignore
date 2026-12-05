@@ -1,0 +1,11 @@
+# OpenTofu working files (the lock file .terraform.lock.hcl IS committed)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Local secrets and emulator data
+.env
+localstack-data/
+.DS_Store
