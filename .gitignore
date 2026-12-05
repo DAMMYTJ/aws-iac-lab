@@ -10,4 +10,4 @@ crash.log
 localstack-data/
 .DS_Store
 *.zip
-plan.json
+plan*.json

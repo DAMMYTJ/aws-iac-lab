@@ -3,7 +3,7 @@
 terraform {
   backend "s3" {
     bucket       = "lab-tfstate"
-    key          = "aws-iac-lab/terraform.tfstate"
+    key          = "aws-iac-lab/dev/terraform.tfstate"
     region       = "us-east-1"
     use_lockfile = true
 

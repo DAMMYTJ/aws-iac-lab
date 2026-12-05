@@ -46,6 +46,15 @@ jobs:
             tofu -chdir="$dir" validate
           done
 
+      - name: Validate each environment
+        run: |
+          # No S3 backend in CI, so remove it in this temporary checkout.
+          for env in dev prod; do
+            rm -f "environments/$env/backend.tf"
+            tofu -chdir="environments/$env" init -backend=false -input=false
+            tofu -chdir="environments/$env" validate
+          done
+
       - name: TFLint
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -67,12 +76,15 @@ jobs:
           severity: HIGH,CRITICAL
           exit-code: "1"
 
-      - name: Make the plan as JSON
-        run: ./scripts/plan-json.sh plan.json
+      - name: Make the plans as JSON
+        run: |
+          ./scripts/plan-json.sh dev plan-dev.json
+          ./scripts/plan-json.sh prod plan-prod.json
 
       - name: Policy checks
         run: |
           # Conftest image pinned by digest (v0.71.1)
           conftest="docker run --rm -v $PWD:/project openpolicyagent/conftest@sha256:0e77cdf7c1fcde035f3c579e4aaa6664ee2a8be5777eaa9af9f520cdd02280c0"
           $conftest verify --policy policy
-          $conftest test --policy policy plan.json
+          $conftest test --policy policy plan-dev.json
+          $conftest test --policy policy plan-prod.json

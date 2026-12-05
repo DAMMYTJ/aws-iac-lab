@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
+# Usage: ./scripts/smoke-test.sh [dev|prod]
 # Sends one message to the queue and checks that the function saved it in the table.
 set -euo pipefail
+
+env="${1:-dev}"
+cd "$(dirname "$0")/../environments/$env"
 
 export AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1
 AWS="aws --endpoint-url http://localhost:4566"
